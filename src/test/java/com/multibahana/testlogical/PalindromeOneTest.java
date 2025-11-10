@@ -12,6 +12,17 @@ import static com.multibahana.testlogical.entity.PalindromeCase.TEST_CASES;
 @SpringBootTest
 public class PalindromeOneTest {
 
+    private boolean isPalindromeReverse(String s) {
+        return new StringBuilder(s).reverse().toString().equalsIgnoreCase(s);
+    }
+
+    private boolean isPalindromeRecursive1(String s, int left, int right) {
+        if (left >= right) return true;
+        if (s.charAt(left) != s.charAt(right)) return false;
+        return isPalindromeRecursive1(s, left + 1, right - 1);
+
+    }
+
     private boolean isPalindromeRecursive(String text, int left, int right) {
         System.out.println(text + " " + left + " " + right);
         if (left >= right) return true;
@@ -97,11 +108,31 @@ public class PalindromeOneTest {
 
 
     @Test
+    void testAllPalindromeReverse() {
+        for (PalindromeCase c : TEST_CASES) {
+            String normalized = c.input().replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+
+            boolean result = isPalindromeReverse(normalized);
+            Assertions.assertEquals(c.expected(), result, "Gagal untuk input: " + c.input());
+        }
+    }
+
+    @Test
     void testAllPalindromeRecursive() {
         for (PalindromeCase c : TEST_CASES) {
             String normalized = c.input().replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
 
             boolean result = isPalindromeRecursive(normalized, 0, normalized.length() - 1);
+            Assertions.assertEquals(c.expected(), result, "Gagal untuk input: " + c.input());
+        }
+    }
+
+    @Test
+    void testAllPalindromeRecursive1() {
+        for (PalindromeCase c : TEST_CASES) {
+            String normalized = c.input().replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+
+            boolean result = isPalindromeRecursive1(normalized, 0, normalized.length() - 1);
             Assertions.assertEquals(c.expected(), result, "Gagal untuk input: " + c.input());
         }
     }
