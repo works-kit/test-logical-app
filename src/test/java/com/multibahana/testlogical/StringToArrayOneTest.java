@@ -2,6 +2,7 @@ package com.multibahana.testlogical;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -61,9 +62,8 @@ public class StringToArrayOneTest {
 
     }
 
-    @ParameterizedTest
-    @MethodSource("testCase")
-    void testStringToArrayForLoop(String input, String expected) {
+   @Test
+    void testStringToArrayForLoop() {
         List.of("", "  ", " a b   c", "a", "abc", "a1b2c3", "a1!b2@c#")
                 .forEach(item -> {
                     log.info(Arrays.toString(stringToArrayForloop(item)));

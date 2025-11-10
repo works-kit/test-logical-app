@@ -20,9 +20,9 @@ public class FindVocalOfStringOneTest {
         String normalized = s.replaceAll("[^a-zA-Z]", "").toLowerCase();
         String[] normalizedSplit = normalized.split("");
         StringBuilder result = new StringBuilder();
-        for (int i = 0; i < normalizedSplit.length; i++) {
-            if (pattern.contains(normalizedSplit[i])) {
-                result.append(normalizedSplit[i]);
+        for (String string : normalizedSplit) {
+            if (pattern.contains(string)) {
+                result.append(string);
             }
         }
         return result.toString().length();
